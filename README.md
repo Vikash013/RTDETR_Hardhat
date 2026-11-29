@@ -9,7 +9,7 @@ I picked the **Hardhat Computer Vision Dataset** from Roboflow.
 - Owner: `new-workspace-1ooxa`
 - Task: Object detection
 - License: Public Domain
-- Dataset URL: [Add the dataset URL here]
+- Dataset URL: https://universe.roboflow.com/new-workspace-1ooxa/hardhat-rnwzx/dataset/1
 
 The labels used by the model are `head` (no hard hat), `helmet` (wearing a hard hat), and `person`.
 
