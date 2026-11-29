@@ -1,0 +1,10 @@
+path: D:/RTDETR_Hardhat/coco_dataset
+train: images/train
+val: images/valid
+test: images/test
+
+# Class IDs and labels
+names:
+  0: head
+  1: helmet
+  2: person

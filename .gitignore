@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.py[cod]
+*.cache
+label_list.txt
+
+runs/*
+!runs/detect/
+runs/detect/*
+!runs/detect/train-6/
+runs/detect/train-6/*
+!runs/detect/train-6/weights/
+runs/detect/train-6/weights/*
+!runs/detect/train-6/weights/best.pt
