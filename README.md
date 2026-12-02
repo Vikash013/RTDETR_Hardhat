@@ -49,7 +49,9 @@ I also tried the model with my laptop camera using `live_rtdetr.py`. In this exa
 ## Mechanism: How C Executable works
 
 C language does not have built-in tools to train heavy AI models on its own. So, instead of making separate Python files, I used one single C file (`hardhat_rtdetr.c`) that handles everything in two simple parts:
+
 *1. Running the AI Tool from C:* When we turn `hardhat_rtdetr.c` into an `.exe` program and run it, the C code first creates the `data.yaml` settings file on its own.
+
 *2. Reading Results and Counting in C:* While testing the images, the AI saves what it found for each photo into a simple text file (`.txt`) using numbers (`0` for head without a hard hat, and `1` for helmet)
 
 # STEPS:
