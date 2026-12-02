@@ -1,0 +1,48 @@
+=> How to Run the Inference
+
+-> In this C executable file, C does not run RT-DETR on its own. RT-DETR is handled by Python and Ultralytics.
+   The C file runs the Python inference command and reads the result files.
+
+-> Steps:
+
+   1. Open the project folder in the terminal, it should have these files:
+   hardhat_rtdetr.c, rtdetr-l.pt, and the coco_dataset folder.
+
+   2. Install a C compiler.
+   On Windows, GCC or MSVC can be used.
+   GCC can be installed through MinGW.
+
+   3. Compile the C program:
+   gcc hardhat_rtdetr.c -o hardhat_rtdetr.exe
+
+   4. Make sure the Python virtual environment exists.
+   Here the C file uses:
+   venv\Scripts\python.exe
+
+   5. Run the C program:
+   .\hardhat_rtdetr.exe
+
+=> What happens when I run it:
+
+   1. C creates the data.yaml file.
+
+   2. C starts the Python environment and loads RT-DETR.
+
+   3. C runs training or uses the trained model.
+   In hardhat_rtdetr.c, training creates a new model inside:
+   runs/detect/c_model
+
+   4. C runs prediction on the test images using the trained model.
+
+   5. Ultralytics saves the result images and label text files in:
+   runs/detect/c_predict
+
+   6. C reads the label text files.
+   Each file has the class ID and box position for each detected object.
+
+   7. Class 0 means head, or a person without a hard hat.
+   Class 1 means helmet, or a person wearing a hard hat.
+   Class 2 is person.
+
+   8. C counts class 0 and class 1.
+   It prints the total, i.e. total = no. of wearing hard hat + no. of not wearing a hard hat.
